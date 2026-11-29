@@ -2,15 +2,19 @@
 using Dalamud.Memory;
 using ECommons.ExcelServices;
 using ECommons.EzHookManager;
+using ECommons.GameHelpers;
 using FFXIVClientStructs.FFXIV.Application.Network;
 using FFXIVClientStructs.FFXIV.Client.Graphics.Environment;
 using FFXIVClientStructs.FFXIV.Client.LayoutEngine;
 using FFXIVClientStructs.FFXIV.Client.Network;
+using Hyperborea.Data;
+using Hyperborea.Gui;
 using Lumina.Excel.Sheets;
 using System.CodeDom;
 using System.Net.NetworkInformation;
 using TerraFX.Interop.Windows;
 using static FFXIVClientStructs.FFXIV.Client.Network.PacketDispatcher.Delegates;
+using UI = Hyperborea.Gui.UI;
 
 namespace Hyperborea;
 public unsafe class Memory
@@ -191,6 +195,14 @@ public unsafe class Memory
             else if (opcode == HeartbeatOpcode)
             {
                 PluginLog.Verbose($"[HyperFirewall] Passing outgoing packet with opcode {opcode} through.");
+                var packet = (ZoneClientPingPacket*)a2;
+                PluginLog.Verbose($"Before:\n{packet->DumpStructure()}\n{Player.Position}/{Player.Rotation}");
+                if(UI.SavedPos != null)
+                {
+                    packet->Position = UI.SavedPos.Value.Position;
+                    packet->Rotation = UI.SavedPos.Value.Rotation;
+                }
+                PluginLog.Verbose($"After:\n{packet->DumpStructure()}\n{Player.Position}/{Player.Rotation}");
                 return PacketDispatcher_OnSendPacketHook.Original(a1, a2, a3, a4);
             }
             else

@@ -16,7 +16,7 @@ namespace Hyperborea.Gui;
 public unsafe static class UI
 {
     public static SavedZoneState SavedZoneState = null;
-    public static Vector3? SavedPos = null;
+    public static PositionAndRotation? SavedPos = null;
     public static string MountFilter = "";
     static int a2 = 0;
     static int a3 = 0;
@@ -62,7 +62,7 @@ public unsafe static class UI
         {
             if (P.Enabled)
             {
-                SavedPos = Player.Object.Position;
+                SavedPos = new(Player.Object.Position, Player.Object.Rotation);
                 P.Memory.EnableFirewall();
                 P.Memory.TargetSystem_InteractWithObjectHook.Enable();
             }
@@ -151,7 +151,10 @@ public unsafe static class UI
                     new TerritorySelector((uint)a2, (sel, x) =>
                     {
                         a2 = (int)x;
-                    });
+                    })
+                    {
+                        HiddenTerritories = TerritoryType.Values.Where(x => x.Bg.ToString().IsNullOrEmpty()).Select(x => x.RowId).ToArray()
+                    };
                 }
                 ImGui.SameLine();
                 if (ImGuiComponents.IconButtonWithText((FontAwesomeIcon)0xf303, "Zone Editor"))

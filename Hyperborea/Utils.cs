@@ -369,7 +369,8 @@ public unsafe static class Utils
         if (Svc.Condition[ConditionFlag.Mounted]) Player.Character->Mount.CreateAndSetupMount(0, 0, 0, 0, 0, 0, 0);
         if (UI.SavedPos != null)
         {
-            Player.GameObject->SetPosition(UI.SavedPos.Value.X, UI.SavedPos.Value.Y, UI.SavedPos.Value.Z);
+            Player.GameObject->SetPosition(UI.SavedPos.Value.Position.X, UI.SavedPos.Value.Position.Y, UI.SavedPos.Value.Position.Z);
+            Player.GameObject->SetRotation(UI.SavedPos.Value.Rotation);
         }
         if (UI.SavedZoneState != null)
         {
