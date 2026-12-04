@@ -1,0 +1,2 @@
+ZoneUp=134
+ZoneDown=798,846
